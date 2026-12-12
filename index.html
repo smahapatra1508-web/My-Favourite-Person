@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favourite Person ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink:#ff6f91;
+  --deep:#e94d78;
+  --light:#fff0f4;
+  --ink:#382832;
+  --muted:#876d7b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'DM Sans',sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,#fff0f4,#ffe0eb,#fff7f9);
+  overflow-x:hidden;
+}
+button {font:inherit;cursor:pointer}
+.hearts {
+  position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;
+}
+.heart {
+  position:absolute;bottom:-40px;
+  color:#ff9ab3;opacity:.5;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp {
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.top {
+  position:relative;z-index:2;
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:900px;margin:auto;padding:22px 20px;
+}
+.brand {font-weight:700;letter-spacing:.5px}
+.lang {
+  border:1px solid #f3b5c7;background:#fff9;
+  color:var(--deep);padding:9px 14px;border-radius:30px;
+  font-weight:700;
+}
+main {
+  position:relative;z-index:1;
+  width:min(92%,620px);margin:25px auto 60px;
+}
+.card {
+  background:#ffffffdf;
+  border:1px solid #ffffff;
+  border-radius:28px;
+  padding:clamp(24px,6vw,44px);
+  box-shadow:0 20px 60px #a64a6920;
+  text-align:center;
+  backdrop-filter:blur(12px);
+  animation:appear .5s ease;
+}
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.eyebrow {
+  color:var(--deep);font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+}
+h1,h2 {
+  font-family:'Playfair Display',serif;
+  line-height:1.2;
+}
+h1 {font-size:clamp(34px,7vw,49px);margin:15px 0}
+h2 {font-size:clamp(25px,5vw,34px);margin:15px 0}
+p {color:var(--muted);line-height:1.7}
+.big-heart {font-size:54px;margin:8px}
+.btn {
+  border:0;border-radius:50px;padding:14px 24px;
+  font-weight:700;transition:.2s;
+}
+.btn:hover {transform:translateY(-2px)}
+.primary {
+  background:linear-gradient(135deg,#ff7899,#ed4d79);
+  color:white;box-shadow:0 8px 20px #ed4d7933;
+}
+.secondary {
+  background:#fff0f4;color:var(--deep);
+  border:1px solid #ffd0dc;
+}
+.options {
+  display:grid;gap:12px;margin-top:25px;
+}
+.option {
+  width:100%;padding:16px 18px;
+  border-radius:17px;border:1px solid #f6cbd7;
+  background:#fffafd;color:var(--ink);
+  text-align:left;font-weight:600;
+  transition:.2s;
+}
+.option:hover {
+  border-color:var(--pink);background:#fff0f4;
+  transform:translateY(-2px);
+}
+.progress {
+  height:7px;background:#f8dce5;border-radius:20px;
+  overflow:hidden;margin:20px 0 28px;
+}
+.progress-fill {
+  height:100%;background:var(--pink);
+  border-radius:20px;transition:width .4s;
+}
+.feedback {
+  margin-top:18px;padding:15px;
+  background:#fff0f4;border-radius:15px;
+  color:var(--deep);font-weight:700;
+  animation:appear .25s ease;
+}
+.hidden {display:none!important}
+.actions {
+  display:flex;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin-top:25px;
+}
+.no-area {
+  position:relative;height:75px;margin-top:18px;
+}
+.no-btn {
+  position:absolute;left:55%;top:10px;
+  background:#eee;color:#666;
+}
+.yes-btn {
+  background:linear-gradient(135deg,#ff7899,#ed4d79);
+  color:white;min-width:130px;
+}
+.letter {
+  text-align:left;line-height:1.9;
+  background:#fff9f4;border:1px solid #f4d9d1;
+  padding:24px;border-radius:18px;margin-top:20px;
+  white-space:pre-line;
+}
+.envelope {
+  font-size:85px;cursor:pointer;
+  display:inline-block;transition:.4s;
+  animation:bob 2s infinite ease-in-out;
+}
+@keyframes bob {
+  50% {transform:translateY(-10px)}
+}
+.envelope:hover {transform:scale(1.08)}
+.letter-wrap {animation:openLetter .9s ease}
+@keyframes openLetter {
+  from {opacity:0;transform:translateY(25px) scale(.96)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+.footer {
+  text-align:center;font-size:12px;
+  color:#b28b9a;margin-top:25px;
+}
+.celebrate {
+  font-size:35px;letter-spacing:7px;
+  animation:appear .6s ease;
+}
+@media(max-width:480px) {
+  .top {padding:17px 15px}
+  main {margin-top:15px}
+  .card {border-radius:23px}
+  .option {padding:15px}
+}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<header class="top">
+  <div class="brand">♡ FOR MY FAVOURITE PERSON</div>
+  <button class="lang" id="langBtn" onclick="toggleLanguage()">🇮🇩 Bahasa</button>
+</header>
+
+<main>
+  <section class="card" id="app"></section>
+  <div class="footer">MADE WITH A LITTLE TOO MUCH LOVE ❤️</div>
+</main>
+
+<script>
+const questions = [
+  {
+    en:"Do you love me, Christine?",
+    id:"Apakah kamu mencintaiku, Christine?",
+    options:[
+      {en:"YES ❤️",id:"IYA ❤️",correct:true},
+      {en:"NO 🙄",id:"TIDAK 🙄",no:true}
+    ],
+    wrong:"NICE TRY! 😂 You really thought I'd let you say no?"
+  },
+  {
+    en:"On a scale of 10, how much do you love me?",
+    id:"Dari skala 1 sampai 10, seberapa besar kamu mencintaiku?",
+    options:Array.from({length:10},(_,i)=>({
+      en:String(i+1)+(i===9?" ❤️":""),
+      id:String(i+1)+(i===9?" ❤️":""),
+      correct:i===9
+    })),
+    wrongs:[
+      "EXCUSE ME?! Is this a joke? 😭",
+      "EXCUSE ME?! Is this a joke? 😭",
+      "EXCUSE ME?! Is this a joke? 😭",
+      "My heart just submitted a complaint. 💔",
+      "My heart just submitted a complaint. 💔",
+      "My heart just submitted a complaint. 💔",
+      "So close! But I think you missed one little point. 😏",
+      "So close! But I think you missed one little point. 😏",
+      "So close! But I think you missed one little point. 😏"
+    ]
+  },
+  {
+    en:"Who is the troublemaker?",
+    id:"Siapa yang paling suka bikin masalah?",
+    options:[
+      {en:"You 😇",id:"Kamu 😇",correct:true},
+      {en:"Me 😎",id:"Aku 😎"}
+    ],
+    wrong:"WHAT?! I'm the innocent one here! 😭"
+  },
+  {
+    en:"If we were together right now, what would you want to do first?",
+    id:"Kalau kita sedang bersama sekarang, apa yang ingin kamu lakukan pertama kali?",
+    options:[
+      {en:"A. Eat ramen together 🍜",id:"A. Makan ramen bersama 🍜"},
+      {en:"B. Walk together on the beach 🌊",id:"B. Jalan-jalan di pantai bersama 🌊"},
+      {en:"C. Go on a little adventure 🌍",id:"C. Pergi berpetualang bersama 🌍"},
+      {en:"D. Just spend time with you ❤️",id:"D. Menghabiskan waktu bersamamu ❤️",correct:true}
+    ],
+    wrongs:[
+      "RAMEN?! I thought you wanted to spend time with ME! 😂",
+      "The beach is getting more attention than me! 😭",
+      "An adventure? Let me pack my bags first! 😂"
+    ]
+  },
+  {
+    en:"How much do you miss me?",
+    id:"Seberapa besar kamu merindukanku?",
+    options:[
+      {en:"A little 🥺",id:"Sedikit 🥺"},
+      {en:"A lot ❤️",id:"Sangat banyak ❤️"},
+      {en:"More than you know 💗",id:"Lebih dari yang kamu tahu 💗",correct:true}
+    ],
+    wrongs:[
+      "A LITTLE?! My heart needs an explanation. 😭",
+      "Hmm... I expected a little more! 😏"
+    ]
+  },
+  {
+    en:"Would you like to make beautiful memories with me for a lifetime?",
+    id:"Maukah kamu membuat kenangan indah bersamaku sepanjang hidup?",
+    options:[
+      {en:"Of course ❤️",id:"Tentu saja ❤️"},
+      {en:"Absolutely 🥰",id:"Pasti mau 🥰"},
+      {en:"Let's make it happen! 💍",id:"Ayo kita wujudkan! 💍",correct:true}
+    ],
+    wrongs:[
+      "That's a good start, but I'm waiting for the BIG answer! 😂",
+      "I like your enthusiasm, but you haven't picked the magic answer! 😈"
+    ]
+  },
+  {
+    en:"If I took you out for dinner, what would you choose?",
+    id:"Kalau aku mengajakmu makan malam, apa yang akan kamu pilih?",
+    options:[
+      {en:"Fried rice 🍚",id:"Nasi goreng 🍚"},
+      {en:"Ramen 🍜",id:"Ramen 🍜"},
+      {en:"Anything you choose 😋",id:"Apa pun pilihanmu 😋",correct:true}
+    ],
+    wrongs:[
+      "I see food is your first priority. 😂",
+      "Again with the ramen?! I'm starting to get jealous! 🍜"
+    ]
+  },
+  {
+    en:"Will you keep choosing me, even on difficult days?",
+    id:"Akankah kamu tetap memilihku, bahkan di hari-hari yang sulit?",
+    options:[
+      {en:"Yes, always ❤️",id:"Iya, selalu ❤️",correct:true},
+      {en:"Of course, Sayang 🥹",id:"Tentu saja, Sayang 🥹"},
+      {en:"I'll try my best ❤️",id:"Aku akan berusaha ❤️"}
+    ],
+    wrongs:[
+      "That's sweet, but I need the legendary answer! 🥹",
+      "Okay, I'll accept the honesty... but I'm watching you! 😂"
+    ]
+  }
+];
+
+let current=0;
+let language="en";
+let busy=false;
+let noMoves=0;
+
+const app=document.getElementById("app");
+
+function t(en,id){return language==="en"?en:id;}
+
+function toggleLanguage(){
+  language=language==="en"?"id":"en";
+  document.getElementById("langBtn").textContent=
+    language==="en"?"🇮🇩 Bahasa":"🇬🇧 English";
+  if(current===-1) welcome();
+  else if(current===-2) letterIntro();
+  else if(current===-3) finalScreen();
+  else renderQuestion();
+}
+
+function welcome(){
+  app.innerHTML=`
+    <div class="big-heart">💗</div>
+    <div class="eyebrow">${t("A LITTLE SURPRISE FOR YOU","SEBUAH KEJUTAN KECIL UNTUKMU")}</div>
+    <h1>${t("For My Favourite Person","Untuk Orang Favoritku")}</h1>
+    <p>${t("Hey Christine! I made something special for you. But first, you have to answer a few very important questions... 😌","Hai Christine! Aku membuat sesuatu yang spesial untukmu. Tapi sebelumnya, kamu harus menjawab beberapa pertanyaan penting... 😌")}</p>
+    <p><strong>${t("Are you ready, Sayang?","Sudah siap, Sayang?")}</strong></p>
+    <button class="btn primary" onclick="startQuiz()">${t("Let's begin ❤️","Ayo mulai ❤️")}</button>
+  `;
+}
+
+function startQuiz(){
+  current=0;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  busy=false;
+  const q=questions[current];
+  const progress=(current/8)*100;
+  app.innerHTML=`
+    <div class="eyebrow">${t("A LITTLE LOVE QUIZ","KUIS KECIL TENTANG CINTA")}</div>
+    <div class="progress"><div class="progress-fill" style="width:${progress}%"></div></div>
+    <div class="eyebrow">${t("QUESTION","PERTANYAAN")} ${current+1} / 8</div>
+    <h2>${q[language]}</h2>
+    <div class="options" id="options"></div>
+    <div id="feedback"></div>
+  `;
+  const options=document.getElementById("options");
+  q.options.forEach((option,index)=>{
+    const button=document.createElement("button");
+    button.className="option";
+    button.textContent=option[language];
+    button.onclick=()=>chooseAnswer(index);
+    if(current===0&&option.no){
+      button.id="noButton";
+      button.className="btn no-btn";
+      const area=document.createElement("div");
+      area.className="no-area";
+      area.appendChild(button);
+      options.appendChild(area);
+      button.addEventListener("pointerenter",moveNoButton);
+      button.addEventListener("touchstart",e=>{
+        e.preventDefault();moveNoButton();
+      },{passive:false});
+    } else {
+      options.appendChild(button);
+    }
+  });
+  if(current===0){
+    const yes=options.querySelector(".option");
+    yes.className="btn yes-btn";
+    yes.style.width="100%";
+    yes.style.padding="16px";
+  }
+}
+
+function moveNoButton(){
+  const button=document.getElementById("noButton");
+  if(!button)return;
+  const area=button.parentElement;
+  const maxX=Math.max(0,area.clientWidth-button.offsetWidth);
+  const maxY=Math.max(0,area.clientHeight-button.offsetHeight);
+  button.style.left=Math.random()*maxX+"px";
+  button.style.top=Math.random()*maxY+"px";
+  noMoves++;
+  if(noMoves%3===0){
+    showFeedback(t("HAHA! You can't escape the YES! 😂","HAHA! Kamu tidak bisa menghindari tombol IYA! 😂"));
+  }
+}
+
+function showFeedback(message){
+  const feedback=document.getElementById("feedback");
+  if(feedback)feedback.innerHTML=`<div class="feedback">${message}</div>`;
+}
+
+function chooseAnswer(index){
+  if(busy)return;
+  const q=questions[current];
+  const option=q.options[index];
+
+  if(option.no){
+    showFeedback(t("NICE TRY! 😂 You really thought I'd let you say no?","COBA LAGI! 😂 Kamu pikir aku akan membiarkanmu menjawab tidak?"));
+    moveNoButton();
+    return;
+  }
+
+  if(option.correct){
+    busy=true;
+    showFeedback(t("THAT'S MY GIRL! ❤️","NAH, BEGITU DONG! ❤️"));
+    setTimeout(()=>{
+      current++;
+      if(current<8)renderQuestion();
+      else letterIntro();
+    },1000);
+  } else {
+    let message=q.wrong || "";
+    if(q.wrongs)message=q.wrongs[index] || message;
+    if(q.wrongs && current===1)message=q.wrongs[index];
+    showFeedback(t(message,translateReaction(current,index)));
+  }
+}
+
+function translateReaction(q,index){
+  const reactions={
+    0:"COBA LAGI! 😂",
+    1:["SERIOUS?! APA INI BERCANDA? 😭","Hatiku baru saja mengajukan komplain. 💔","Hampir! Tapi sepertinya kamu kurang satu poin. 😏"],
+    2:"APA?! Aku kan yang paling tidak bersalah! 😭",
+    3:["RAMEN?! Kukira kamu ingin menghabiskan waktu BERSAMAKU! 😂","Pantainya lebih menarik perhatianmu daripada aku! 😭","Petualangan? Tunggu, aku harus berkemas dulu! 😂"],
+    4:["SEDIKIT?! Hatiku butuh penjelasan. 😭","Hmm... kupikir jawabannya akan lebih besar! 😏"],
+    5:["Awal yang bagus, tapi aku menunggu jawaban BESAR! 😂","Aku suka semangatmu, tapi belum memilih jawaban ajaib! 😈"],
+    6:["Sepertinya makanan adalah prioritas utamamu. 😂","Ramen lagi?! Aku mulai cemburu! 🍜"],
+    7:["Manis sekali, tapi aku butuh jawaban legendaris! 🥹","Oke, aku menghargai kejujuranmu... tapi aku mengawasimu! 😂"]
+  };
+  return (reactions[q]||[])[index]||"COBA LAGI! 😂";
+}
+
+function letterIntro(){
+  current=-2;
+  app.innerHTML=`
+    <div class="big-heart">💌</div>
+    <div class="eyebrow">${t("ONE LAST LITTLE SURPRISE","SATU KEJUTAN TERAKHIR")}</div>
+    <h2>${t("You've made it, Sayang!","Kamu berhasil, Sayang!")}</h2>
+    <p>${t("There's something I've been wanting to tell you. Open your little letter...","Ada sesuatu yang ingin kusampaikan kepadamu. Buka surat kecilmu...")}</p>
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <p><strong>${t("Tap the envelope ❤️","Ketuk amplopnya ❤️")}</strong></p>
+  `;
+}
+
+function openLetter(){
+  current=-3;
+  app.innerHTML=`
+    <div class="letter-wrap">
+      <div class="big-heart">💗</div>
+      <div class="eyebrow">${t("A LETTER FOR YOU","SURAT UNTUKMU")}</div>
+      <h2>${t("Dear Christine,","Untuk Christine,")}</h2>
+      <div class="letter">${t(
+`I don't know exactly what the future holds, but I know that getting to know you has made my days a little brighter.
+
+I wish I could share all those little moments with you — eating ramen, laughing over silly things, walking along beautiful beaches, exploring new places, and making memories together.
+
+I hope one day we get to turn all those conversations and dreams into real moments.
+
+You don't have to be perfect. Just be yourself. I want to keep getting to know the real you, one day at a time.
+
+Thank you for being you, Sayang. ❤️
+
+Yours, with love ❤️`,
+`Aku tidak tahu pasti apa yang akan terjadi di masa depan, tetapi aku tahu bahwa mengenalmu telah membuat hari-hariku terasa lebih indah.
+
+Aku berharap bisa berbagi momen-momen kecil bersamamu — makan ramen, tertawa karena hal-hal konyol, berjalan di pantai yang indah, menjelajahi tempat baru, dan menciptakan kenangan bersama.
+
+Semoga suatu hari nanti kita bisa mengubah semua percakapan dan impian itu menjadi kenangan nyata.
+
+Kamu tidak perlu menjadi sempurna. Jadilah dirimu sendiri. Aku ingin terus mengenal dirimu yang sebenarnya, satu hari demi satu hari.
+
+Terima kasih sudah menjadi dirimu sendiri, Sayang. ❤️
+
+Milikmu, dengan cinta ❤️`
+      )}</div>
+      <button class="btn primary" style="margin-top:24px" onclick="finalScreen()">${t("One more thing... ❤️","Satu hal lagi... ❤️")}</button>
+    </div>
+  `;
+}
+
+function finalScreen(){
+  current=-3;
+  app.innerHTML=`
+    <div class="celebrate">💗 ✨ 💗</div>
+    <div class="big-heart">❤️</div>
+    <h1>${t("That's all, Sayang!","Itu saja, Sayang!")}</h1>
+    <p>${t("I hope this little surprise made you smile. Keep that beautiful smile. ❤️","Semoga kejutan kecil ini membuatmu tersenyum. Teruslah tersenyum indah. ❤️")}</p>
+    <h2>${t("Until our story becomes a beautiful memory...","Sampai kisah kita menjadi kenangan indah...")}</h2>
+    <div class="celebrate">🥰 💕 🥰</div>
+    <p><strong>${t("With love, always.","Dengan cinta, selalu.")}</strong></p>
+    <button class="btn secondary" onclick="restart()">${t("Replay our little quiz ↻","Ulangi kuis kecil kita ↻")}</button>
+  `;
+}
+
+function restart(){
+  current=-1;
+  noMoves=0;
+  welcome();
+}
+
+function createHearts(){
+  const container=document.getElementById("hearts");
+  const symbols=["♡","♥","💕","✧"];
+  for(let i=0;i<18;i++){
+    const heart=document.createElement("span");
+    heart.className="heart";
+    heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(12+Math.random()*20)+"px";
+    heart.style.animationDuration=(9+Math.random()*12)+"s";
+    heart.style.animationDelay=(-Math.random()*15)+"s";
+    container.appendChild(heart);
+  }
+}
+
+current=-1;
+welcome();
+createHearts();
+</script>
+</body>
+</html>
